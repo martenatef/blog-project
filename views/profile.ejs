@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile – MyBlog</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      background: #0f0f13;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e2e8f0;
+    }
+    .card {
+      background: #1a1a24;
+      border: 1px solid #2d2d3d;
+      border-radius: 16px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+    .avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c6ff7, #a78bfa);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; font-weight: 800; color: #fff;
+      margin: 0 auto 1.5rem;
+    }
+    h1 { font-size: 1.4rem; font-weight: 700; margin-bottom: .5rem; }
+    .badge {
+      display: inline-block;
+      background: #7c6ff726; color: #7c6ff7;
+      border: 1px solid #7c6ff755;
+      padding: .2rem .8rem; border-radius: 999px;
+      font-size: .8rem; font-weight: 600;
+      margin-bottom: 2rem;
+    }
+    .info-grid {
+      background: #12121a;
+      border: 1px solid #2d2d3d;
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-align: left;
+      margin-bottom: 1.5rem;
+    }
+    .info-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .6rem 0;
+    }
+    .info-row:not(:last-child) { border-bottom: 1px solid #2d2d3d; }
+    .info-label { font-size: .82rem; color: #8888aa; font-weight: 500; }
+    .info-value { font-size: .95rem; color: #e2e8f0; font-weight: 600; }
+    .btn-logout {
+      display: inline-block;
+      padding: .75rem 2rem;
+      background: transparent;
+      border: 1px solid #c0392b44;
+      color: #e74c3c;
+      border-radius: 10px;
+      font-size: .95rem; font-weight: 600;
+      text-decoration: none;
+      transition: background .2s, border-color .2s;
+    }
+    .btn-logout:hover {
+      background: #c0392b22;
+      border-color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="avatar"><%= user.username[0].toUpperCase() %></div>
+    <h1><%= user.username %></h1>
+    <span class="badge">Blogger</span>
+
+    <div class="info-grid">
+      <div class="info-row">
+        <span class="info-label">Username</span>
+        <span class="info-value">@<%= user.username %></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Email</span>
+        <span class="info-value"><%= user.email %></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Account ID</span>
+        <span class="info-value" style="font-size:.8rem; color:#555">#<%= user.id %></span>
+      </div>
+    </div>
+
+    <a href="/auth/logout" class="btn-logout">Sign Out</a>
+  </div>
+</body>
+</html>
